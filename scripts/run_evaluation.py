@@ -624,6 +624,7 @@ def run_stage_plots(out_dir, frozen_variant="FusedTwoLaunchBlockPerPos"):
 
 
 def main():
+    cache_root = os.environ.get("SPECVERIFY_CACHE_DIR", "./cache")
     parser = argparse.ArgumentParser(description="SpecVerify one-command evaluation runner")
     parser.add_argument("--split", choices=["dev", "confirm"], default="dev")
     parser.add_argument("--unlock-confirm", action="store_true")
@@ -631,11 +632,11 @@ def main():
     parser.add_argument("--stages", nargs="+", default=["ta", "tb", "tc", "plots"])
     parser.add_argument("--protocol-version", default="v1")
     parser.add_argument("--protocol-sha256", default="draft")
-    parser.add_argument("--frozen-variant", default="FusedTwoLaunchBlockPerRow")
-    parser.add_argument("--threads-per-block", type=int, default=256)
+    parser.add_argument("--frozen-variant", default="FusedTwoLaunchBlockPerPos")
+    parser.add_argument("--threads-per-block", type=int, default=1024)
     parser.add_argument("--temps", nargs="+", type=float, default=[0.0, 0.7, 1.0])
-    parser.add_argument("--traces-root", default="./cache/traces")
-    parser.add_argument("--spec-bench-path", default="./cache/spec_bench/question.jsonl")
+    parser.add_argument("--traces-root", default=os.path.join(cache_root, "traces"))
+    parser.add_argument("--spec-bench-path", default=os.path.join(cache_root, "spec_bench", "question.jsonl"))
     parser.add_argument("--out-dir", default="./results")
     parser.add_argument("--n-trials", type=int, default=100000)
     parser.add_argument("--n-warmup", type=int, default=20)

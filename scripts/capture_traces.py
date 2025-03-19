@@ -1,4 +1,5 @@
 import argparse
+import os
 from pathlib import Path
 
 from specverify.traces import capture_pair_traces, generate_w0_controls
@@ -16,8 +17,9 @@ def main():
     parser.add_argument("--temperature", type=float, default=0.7)
     parser.add_argument("--seed", type=int, default=4201)
     parser.add_argument("--dtype", choices=["float16", "float32"], default="float16")
-    parser.add_argument("--spec-bench-path", default="./cache/spec_bench/question.jsonl")
-    parser.add_argument("--out-root", default="./cache/traces")
+    cache_root = os.environ.get("SPECVERIFY_CACHE_DIR", "./cache")
+    parser.add_argument("--spec-bench-path", default=os.path.join(cache_root, "spec_bench", "question.jsonl"))
+    parser.add_argument("--out-root", default=os.path.join(cache_root, "traces"))
     parser.add_argument("--include-w0", action="store_true")
     args = parser.parse_args()
 
