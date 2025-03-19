@@ -11,10 +11,10 @@ from specverify.baselines import verify_b1_sequential, verify_b2_hf, verify_b2_v
 from specverify.bench_harness import benchmark_methods, collect_provenance, run_synthetic_sensitivity_sweep
 from specverify.e2e import check_first_token_conditional_dist, check_greedy_parity, speculative_decode, target_only_decode
 from specverify.flashinfer_check import verify_flashinfer, verify_flashinfer_from_probs
-from specverify.oracle import PURPOSE_DRAFT_SAMPLE, closed_form_acceptance, sample_categorical_oracle, softmax_lse, verify_oracle
+from specverify.oracle import PURPOSE_DRAFT_SAMPLE, closed_form_acceptance_rates, sample_categorical_oracle, softmax_lse, verify_oracle
 from specverify.plots import plot_cost_anatomy, plot_distribution_validation, plot_e2e_share, plot_operator_latency
 from specverify.schema import RESULT_DIST_FIELDS, RESULT_LATENCY_FIELDS, load_trace_bundle
-from specverify.stats import PLANTED_BUG_IDS, acceptance_rate_ci_check, chi_square_test, detectable_tvd, evaluate_ta_joint, g_test, holm_bonferroni, tvd_with_ci, verify_planted_bug
+from specverify.stats import PLANTED_BUG_IDS, acceptance_ci_check, chi_square_test, detectable_tvd, evaluate_ta_joint, g_test, holm_bonferroni, tvd_with_ci, verify_planted_bug
 from specverify.traces import MODEL_PAIRS, load_spec_bench_prompts, slice_trace_k
 
 try:
@@ -262,8 +262,8 @@ def run_stage_ta(split, n_trials, smoke, seed, out_dir, prov, frozen_variant="Fu
                 chi2 = chi_square_test(obs, p0)
                 tvd = tvd_with_ci(obs, p0, ci_level=0.99, seed=seed)
                 det_tvd = detectable_tvd(chi2["dof"], n_trials, alpha=0.01, power=0.99) if chi2["dof"] > 0 else 0.0
-                _, exp_acc = closed_form_acceptance(t_ctx[None, ...], d_ctx[None, ...], temperature=0.7)
-                acc_chk = acceptance_rate_ci_check(acc_np, k_tb, float(exp_acc[0]))
+                _, exp_acc = closed_form_acceptance_rates(t_ctx[None, ...], d_ctx[None, ...], temperature=0.7)
+                acc_chk = acceptance_ci_check(acc_np, k_tb, float(exp_acc[0]))
 
                 # Real-logit float64 oracle parity check on 256 samples
                 n_or = 256
