@@ -1,0 +1,18 @@
+{
+  "part1_gate": {
+    "all_dist_passed": false,
+    "all_7_bugs_rejected": true,
+    "w0_controls_passed": true,
+    "ta_greedy_passed": true,
+    "tc_greedy_passed": false,
+    "tc_conditional_dist_passed": true
+  },
+  "part2_threshold": {
+    "frozen_method": "specverify:FusedTwoLaunchBlockPerPos",
+    "cells_evaluated": 480,
+    "cells_ge_25pct_faster": 450,
+    "win_fraction": 0.9375,
+    "median_latency_reduction": 0.872502962587952,
+    "meets_75pct_threshold": true
+  }
+}
